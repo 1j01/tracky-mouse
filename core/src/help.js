@@ -26,13 +26,16 @@ If the camera is below, leaning forward generally moves the pointer up
 	Make sure your face is well-lit and avoid strong backlighting.
 </p>
 <p>
-	<!--Even if the camera view appears bright enough, it may be due to low light compensation, which can be noisy and affect tracking accuracy.-->
-	Keep in mind that our eyes adjust to low light, and often, so do cameras.
-	However, when cameras compensate for low light, the <!--high frequency--> tiny image details needed for accurate tracking can be lost, even if the image appears bright enough.
+	When cameras compensate for low light, the tiny image details needed for accurate tracking can be lost, even if the image appears bright enough.
 </p>
 <p>
 	A lamp can go a long way!
 </p>
+<!-- <p>
+	Also, since our eyes also compensate for low light, it can be hard to notice the difference between full daylight and indoor lighting, but typically there's an order of magnitude difference.
+</p> -->
+<!-- (not sure how to concisely say how eyes adjusting can make it hard to notice low light conditions, but a diagram of light intensities could help) -->
+<!-- (illustrations of backlighting vs front lighting would also be nice) -->
 <h2>Calibration</h2>
 <p>
 	Tracky Mouse uses a combination of Point Tracking (2D) and Head Tilt (3D).
