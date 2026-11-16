@@ -11,11 +11,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Updated robotgo to 1.3.5 and enabled pure Go compilation for tm-driver.
   - On Linux, the helper is built for each of X11, Wayland, and GNOME/KDE (libei), and the right one should be chosen at startup depending on your session.
   - If automatic detection doesn't work right, the backend can be overridden by setting the `TRACKY_MOUSE_BACKEND` environment variable to `x11`, `wayland`, or `libei`.
-- **For Windows Store**: Removed restricted capabilities `uiAccess` and `inputInjectionBrokered` from the app manifest.
-  - The app should absolutely have these capabilities, but Microsoft rejects apps that request them without providing reasoning.
-  - The app should still be able to click on most things, but not the Task Manager or other elevated process windows.
-  - The app won't be able to show the HUD over top of the Start menu without this.
-  - It may be impossible to access these capabilities in an MSIX packaged app (as needed for the Windows Store). See [WindowsAppSDK issue #1669](https://github.com/microsoft/WindowsAppSDK/issues/1669). Apparently it has caused problems for internal Microsoft teams as well.
+
+<details>
+<summary>For Windows Store</summary>
+
+Removed restricted capability declarations <code>uiAccess</code> and <code>inputInjectionBrokered</code> from the app manifest.
+
+The app <em>should</em> absolutely have these capabilities - it's the exact primary use for them, and the app won't be able to show the HUD over top of the start menu or click on the task manager without this, but Microsoft rejects apps that request them without providing reasoning.
+
+It may be impossible to access these capabilities in an MSIX packaged app (as needed for the Windows Store). See <a href="https://github.com/microsoft/WindowsAppSDK/issues/1669">WindowsAppSDK issue #1669</a>. Apparently it has caused problems for internal Microsoft teams as well.
+</details>
 
 ## [3.1.0] - 2026-10-05
 
