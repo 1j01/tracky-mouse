@@ -7,10 +7,10 @@ import (
 )
 
 type fakeGamepad struct {
-	name string
+	name    string
 	pressed bool
-	x, y float64
-	closed bool
+	x, y    float64
+	closed  bool
 }
 
 func (device *fakeGamepad) button(name string, pressed bool) error {

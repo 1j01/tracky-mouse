@@ -4,10 +4,8 @@ import (
 	"embed"
 	"fmt"
 	"os"
-	"os/exec"
 	"path/filepath"
 	"runtime"
-	"strings"
 	"syscall"
 	"unsafe"
 
@@ -15,7 +13,6 @@ import (
 )
 
 //go:embed resources/client/x64/ViGEmClient.dll resources/client/x86/ViGEmClient.dll
-//go:embed resources/install/x64/ViGEmBusSetup_x64.msi resources/install/x86/ViGEmBusSetup_x86.msi
 var embeddedFiles embed.FS
 
 // ViGEmBus version
@@ -246,97 +243,6 @@ func extractDLL() (string, error) {
 	}
 
 	return dllPath, nil
-}
-
-// ensureViGEmBusInstalled checks if ViGEmBus is installed and installs it if needed
-func ensureViGEmBusInstalled() error {
-	// Check if ViGEmBus is already installed
-	installed, err := isViGEmBusInstalled()
-	if err != nil {
-		return fmt.Errorf("failed to check if ViGEmBus is installed: %w", err)
-	}
-
-	if installed {
-		return nil
-	}
-
-	arch, err := getArch()
-	if err != nil {
-		return fmt.Errorf("failed to get architecture: %w", err)
-	}
-
-	// Extract the MSI from embedded files
-	embeddedPath := fmt.Sprintf("resources/install/%s/ViGEmBusSetup_%s.msi", arch, arch)
-	msiData, err := embeddedFiles.ReadFile(embeddedPath)
-	if err != nil {
-		return fmt.Errorf("failed to read embedded MSI: %w", err)
-	}
-
-	// Write MSI to a temporary directory
-	tempDir := filepath.Join(os.TempDir(), "vgamepad-go")
-	if err := os.MkdirAll(tempDir, 0755); err != nil {
-		return fmt.Errorf("failed to create temp directory: %w", err)
-	}
-
-	msiPath := filepath.Join(tempDir, fmt.Sprintf("ViGEmBusSetup_%s.msi", arch))
-	if err := os.WriteFile(msiPath, msiData, 0644); err != nil {
-		return fmt.Errorf("failed to write MSI to temp location: %w", err)
-	}
-
-	// Run the installer
-	cmd := exec.Command("msiexec", "/i", msiPath, "/quiet", "/norestart")
-	err = cmd.Run()
-	if err != nil {
-		if exitErr, ok := err.(*exec.ExitError); ok && exitErr.ExitCode() == 1603 {
-			return fmt.Errorf("failed to run installer (exit code 1603) - You may need to run as administrator: %w", err)
-		}
-		return fmt.Errorf("failed to run installer: %w", err)
-	}
-
-	return nil
-}
-
-// isViGEmBusInstalled checks if ViGEmBus is installed
-func isViGEmBusInstalled() (bool, error) {
-	// Try a quick way first - create a test gamepad
-	testDllPath, err := extractDLL()
-	if err == nil {
-		dll, err := syscall.LoadDLL(testDllPath)
-		if err == nil {
-			// Successfully loaded DLL, try to use it
-			defer dll.Release()
-
-			criticalProcs := []string{
-				"vigem_alloc",
-				"vigem_connect",
-				"vigem_disconnect",
-				"vigem_free",
-			}
-
-			for _, procName := range criticalProcs {
-				proc, err := dll.FindProc(procName)
-				if err != nil {
-					return false, nil
-				}
-				_, _, err = proc.Call()
-				if err != nil {
-					return false, nil
-				}
-			}
-
-			return true, nil
-		}
-	}
-
-	fmt.Println("Checking registry for ViGEmBus installation...")
-	// Fallback to registry check
-	cmd := exec.Command("reg", "query", `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall`, "/s")
-	output, err := cmd.Output()
-	if err != nil {
-		return false, fmt.Errorf("failed to query registry: %w", err)
-	}
-
-	return strings.Contains(strings.ToLower(string(output)), "nefarius virtual gamepad emulation bus driver"), nil
 }
 
 // Alloc allocates an object representing a driver connection
