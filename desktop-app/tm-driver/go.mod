@@ -5,6 +5,8 @@ go 1.26.0
 require github.com/go-vgo/robotgo v1.3.5
 
 require (
+	github.com/CB2Moon/vgamepad-go v0.1.1
+	github.com/bendahl/uinput v1.7.0
 	github.com/dblohm7/wingoes v0.0.0-20260526185140-fb298caac7ca // indirect
 	github.com/ebitengine/purego v0.11.1 // indirect
 	github.com/gen2brain/shm v0.2.2 // indirect
@@ -30,3 +32,7 @@ require (
 	golang.org/x/image v0.46.0 // indirect
 	golang.org/x/sys v0.48.0 // indirect
 )
+
+replace github.com/CB2Moon/vgamepad-go => ./third_party/vgamepad-go
+
+replace github.com/bendahl/uinput => ./third_party/uinput

@@ -26,7 +26,10 @@ type mousePosition struct {
 	Y int `json:"y"`
 }
 
+var gamepad = gamepadController{create: newGamepad}
+
 func main() {
+	defer gamepad.close()
 	scanner := bufio.NewScanner(os.Stdin)
 	writer := bufio.NewWriter(os.Stdout)
 	defer writer.Flush()
@@ -133,6 +136,41 @@ func handleRequest(req request) response {
 		}
 		resp.Result = map[string]bool{"ok": true}
 		return resp
+	case "connectGamepad", "disconnectGamepad", "gamepadButton", "gamepadStick":
+		var err error
+		switch req.Method {
+		case "connectGamepad":
+			err = gamepad.open()
+		case "disconnectGamepad":
+			err = gamepad.close()
+		case "gamepadButton":
+			name, nameErr := stringParam(req.Params, "button")
+			pressed, pressedOK := req.Params["pressed"].(bool)
+			if nameErr != nil {
+				err = nameErr
+			} else if !pressedOK {
+				err = fmt.Errorf("param pressed must be a boolean")
+			} else {
+				err = gamepad.button(name, pressed)
+			}
+		case "gamepadStick":
+			name, nameErr := stringParam(req.Params, "stick")
+			x, xOK := req.Params["x"].(float64)
+			y, yOK := req.Params["y"].(float64)
+			if nameErr != nil {
+				err = nameErr
+			} else if !xOK || !yOK {
+				err = fmt.Errorf("params x and y must be numbers")
+			} else {
+				err = gamepad.stick(name, x, y)
+			}
+		}
+		if err != nil {
+			resp.Error = err.Error()
+		} else {
+			resp.Result = map[string]bool{"ok": true}
+		}
+		return resp
 	case "ping":
 		resp.Result = map[string]bool{"ok": true}
 		return resp
@@ -140,6 +178,14 @@ func handleRequest(req request) response {
 		resp.Error = fmt.Sprintf("unsupported method: %s", req.Method)
 		return resp
 	}
+}
+
+func stringParam(params map[string]interface{}, key string) (string, error) {
+	value, ok := params[key].(string)
+	if !ok {
+		return "", fmt.Errorf("param %s must be a string", key)
+	}
+	return value, nil
 }
 
 func intParam(params map[string]interface{}, key string) (int, error) {

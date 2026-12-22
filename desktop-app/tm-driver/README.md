@@ -41,4 +41,25 @@ Supported methods:
 - `click` with params `{ "button": "left" | "right" | "middle" }`
 - `mouseDown` with params `{ "button": "left" | "right" | "middle" }`
 - `mouseUp` with params `{ "button": "left" | "right" | "middle" }`
+- `connectGamepad` creates one virtual gamepad; calling it again before disconnecting returns an error.
+- `gamepadButton` with params `{ "button": string, "pressed": boolean }`
+- `gamepadStick` with params `{ "stick": "left" | "right", "x": number, "y": number }`
+- `disconnectGamepad` removes the gamepad (also removed when stdin closes).
 - `ping`
+
+Gamepad buttons are `a`, `b`, `x`, `y`, `leftShoulder`, `rightShoulder`,
+`leftTrigger`, `rightTrigger`, `back`, `start`, `guide`, `leftStick`,
+`rightStick`, `dpadUp`, `dpadDown`, `dpadLeft`, and `dpadRight`. Triggers
+are digital: they are either fully pressed or released. Stick coordinates range
+from -1 to 1, with positive x pointing right and positive y pointing down.
+Button and stick requests require a connected gamepad.
+
+Gamepad emulation is available on Windows and Linux only. Windows requires the
+[ViGEmBus driver](https://github.com/nefarius/ViGEmBus/releases) to be installed
+separately. Linux requires access to `/dev/uinput`, normally configured through
+a udev rule. The desktop app does not currently provide controls for the virtual
+gamepad; these methods are available through the helper process protocol.
+
+The locally patched copies of `vgamepad-go` v0.1.1 and `uinput` v1.7.0 in
+`third_party` disable automatic Windows driver installation and fix a Windows
+initialization error and the Linux gamepad's axis ranges.
