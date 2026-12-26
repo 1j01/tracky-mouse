@@ -1595,16 +1595,20 @@ TrackyMouse._initInner = function (div, initOptions, reinit) {
 					mouseY = screenOffsetY + screenHeight / 2;
 					mouseNeedsInitPos = false;
 				}
-				if (window.electronAPI) {
-					window.electronAPI.moveMouse(~~mouseX, ~~mouseY);
+				if (s.headTrackingMovementOutputMode === "disabled") {
 					pointerEl.style.display = "none";
 				} else {
-					pointerEl.style.display = "";
-					pointerEl.style.left = `${Math.floor(mouseX)}px`;
-					pointerEl.style.top = `${Math.floor(mouseY)}px`;
-				}
-				if (TrackyMouse.onPointerMove) {
-					TrackyMouse.onPointerMove(mouseX, mouseY);
+					if (window.electronAPI) {
+						window.electronAPI.moveMouse(~~mouseX, ~~mouseY);
+						pointerEl.style.display = "none";
+					} else {
+						pointerEl.style.display = "";
+						pointerEl.style.left = `${Math.floor(mouseX)}px`;
+						pointerEl.style.top = `${Math.floor(mouseY)}px`;
+					}
+					if (TrackyMouse.onPointerMove) {
+						TrackyMouse.onPointerMove(mouseX, mouseY);
+					}
 				}
 			}
 		}

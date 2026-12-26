@@ -650,6 +650,7 @@ const createWindow = () => {
 			isEnabled: enabled && !isManualTakeback,
 			isManualTakeback,
 			clickingMode: activeSettings.clickingMode,
+			headTrackingMovementOutputMode: activeSettings.headTrackingMovementOutputMode,
 			inputFeedback,
 			workAreaContainerBounds,
 			messageText: getScreenOverlayMessageText({ isManualTakeback, enabled }),

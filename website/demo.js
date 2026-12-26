@@ -28,13 +28,19 @@ addEventListener("pointermove", (event) => {
 	mousePosition = { x: event.clientX, y: event.clientY };
 	if (event.isTrusted) {
 		systemMousePosition = { ...mousePosition };
+		if (activeSettings.headTrackingMovementOutputMode === "disabled") {
+			// When head tracking movement output is disabled, we're not calling inputSimulator.pointerMove
+			// through the other code path, and we just want to simulate pointer events at the system mouse position.
+			// Note: this does double up pointer move events, but with the identity of the input simulator.
+			inputSimulator.pointerMove(mousePosition.x, mousePosition.y);
+		}
 
 		const curPos = systemMousePosition; // (name used in electron-main.js)
 		pruneMousePosHistory();
 		const distances = mousePosHistory.map(({ point }) => Math.hypot(curPos.x - point.x, curPos.y - point.y));
 		const distanceMoved = distances.length ? Math.min(...distances) : 0;
 		// console.log("distanceMoved", distanceMoved, "mousePosHistory", mousePosHistory, "distances", distances);
-		if (distanceMoved > thresholdToRegainControl) {
+		if (distanceMoved > thresholdToRegainControl && activeSettings.headTrackingMovementOutputMode !== "disabled") {
 			// if (regainControlTimeout === null) {
 			// 	console.log("mousePosHistory", mousePosHistory);
 			// 	console.log("distances", distances);
@@ -92,7 +98,11 @@ const initOptions = {
 					activeSettings[key] = settings.globalSettings[key];
 				}
 			}
-			if ("clickingMode" in settings.globalSettings) {
+			if (settings.globalSettings.headTrackingMovementOutputMode === "disabled") {
+				clearTimeout(regainControlTimeout);
+				regainControlTimeout = null;
+			}
+			if ("clickingMode" in settings.globalSettings || "headTrackingMovementOutputMode" in settings.globalSettings) {
 				updateDwellClickingEnabled();
 			}
 		}
@@ -247,6 +257,7 @@ function updateHUD() {
 		isEnabled: enabled && !isManualTakeback,
 		isManualTakeback,
 		clickingMode: activeSettings.clickingMode,
+		headTrackingMovementOutputMode: activeSettings.headTrackingMovementOutputMode,
 		inputFeedback,
 		bottomOffset,
 		messageText: getScreenOverlayMessageText({ isManualTakeback, enabled }),

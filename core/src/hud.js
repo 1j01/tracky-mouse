@@ -159,6 +159,7 @@ export function initScreenOverlay() {
 			workAreaContainerBounds,
 			bottomOffset,
 			systemMousePosition,
+			headTrackingMovementOutputMode,
 		} = data;
 
 		if (workAreaContainerBounds) {
@@ -193,6 +194,13 @@ export function initScreenOverlay() {
 		} else {
 			message.style.animation = "";
 			message.style.opacity = "1";
+		}
+
+		if (headTrackingMovementOutputMode === "disabled" && systemMousePosition) {
+			// When movement output mode is disabled, we're not receiving mouse positions that are triggered by head movement,
+			// which are normally sent continuously and thus more up to date than the queried system mouse position.
+			// We still want it to stay attached to the cursor, so we use the system mouse position in this case.
+			updateMousePos(systemMousePosition.x, systemMousePosition.y);
 		}
 
 		drawInputFeedback(data);

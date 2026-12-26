@@ -33,7 +33,7 @@ export function getSettingsCategories({
 			label: t("settings.sections.cursorMovement.label", { defaultValue: "Cursor Movement" }),
 			settings: [
 				{
-					label: t("settings.movementMode.label", { defaultValue: "Movement mode" }),
+					label: t("settings.movementMode.label", { defaultValue: "Input mode" }),
 					className: "tracky-mouse-movement-mode",
 					key: "headTrackingMovementMode",
 					type: "dropdown",
@@ -46,6 +46,27 @@ export function getSettingsCategories({
 						{ value: "joystick-8dir", label: t("settings.movementMode.joystick8dir.label", { defaultValue: "✷ D-pad style (8 directions)" }), description: t("settings.movementMode.joystick8dir.description", { defaultValue: "Moves the cursor continuously in the direction of your head, limited to eight directions (up, down, left, right, or diagonal)." }) },
 					],
 					description: t("settings.movementMode.description", { defaultValue: "Choose how head movement is translated into cursor movement." }),
+				},
+				{
+					label: t("settings.movementOutputMode.label", { defaultValue: "Output mode" }),
+					className: "tracky-mouse-movement-output-mode",
+					key: "headTrackingMovementOutputMode",
+					type: "dropdown",
+					default: "mouseAbsolute",
+					options: [
+						{ value: "mouseAbsolute", label: t("settings.movementOutputMode.mouseAbsolute.label", { defaultValue: "Mouse (absolute)" }), description: t("settings.movementOutputMode.mouseAbsolute.description", { defaultValue: "Moves the mouse cursor using absolute positioning." }) },
+						// { value: "mouseRelative", label: t("settings.movementOutputMode.mouseRelative.label", { defaultValue: "Mouse (relative)" }), description: t("settings.movementOutputMode.mouseRelative.description", { defaultValue: "Moves the mouse cursor using relative positioning." }) },
+						// (See branch `ai/gamepad-emulation-1` for a proof of concept of gamepad emulation.)
+						// ...(window.electronAPI?.getPlatform() === "win32" || window.electronAPI?.getPlatform() === "linux"
+						// 	? [{ value: "gamepad", label: t("settings.movementOutputMode.gamepad.label", { defaultValue: "Gamepad" }), description: t("settings.movementOutputMode.gamepad.description", { defaultValue: "Emulates a gamepad. Head movement controls the joystick." }) }]
+						// 	: []),
+						// "None" vs "Disabled" vs "No movement"
+						// "Disabled: Disables..." reads poorly, just stylistically, in the generated description (which could be rewritten to avoid it)
+						// "None" is probably easier to translate than "No movement"
+						// "No movement" is probably the clearest to understand when looking at just the dropdown
+						{ value: "disabled", label: t("settings.movementOutputMode.disabled.label", { defaultValue: "No movement" }), description: t("settings.movementOutputMode.disabled.description", { defaultValue: "Disables cursor movement. This lets you use facial gestures together with a physical mouse or touchpad." }) },
+					],
+					description: t("settings.movementOutputMode.description", { defaultValue: "Choose what head movement controls." }),
 				},
 				{
 					label: t("settings.tiltInfluence.label", { defaultValue: "Tilt influence" }),
