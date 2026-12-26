@@ -22,6 +22,10 @@ The app <em>should</em> absolutely have these capabilities - it's the exact prim
 It may be impossible to access these capabilities in an MSIX packaged app (as needed for the Windows Store). See <a href="https://github.com/microsoft/WindowsAppSDK/issues/1669">WindowsAppSDK issue #1669</a>. Apparently it has caused problems for internal Microsoft teams as well.
 </details>
 
+### Fixed
+
+- Improved head tracking speed for cameras that only provide high-resolution video (for example 2560x1440), making the pointer update more often.
+
 ## [3.1.0] - 2026-10-05
 
 ### Changed

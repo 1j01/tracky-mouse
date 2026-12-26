@@ -269,6 +269,12 @@ TrackyMouse._initInner = function (div, initOptions, reinit) {
 	let canvas = uiContainer.querySelector(".tracky-mouse-canvas");
 	let ctx = canvas.getContext('2d', { willReadFrequently: true });
 
+	// Some cameras only provide large frames (e.g. 2560x1440), which the browser scales down each time the video is drawn.
+	// `willReadFrequently` makes that scaling happen on the CPU, which is slow for large frames,
+	// so scale on a separate canvas that can be GPU-accelerated, and only copy the small result to the main canvas.
+	const scalingCanvas = document.createElement("canvas");
+	const scalingCtx = scalingCanvas.getContext("2d", { alpha: false });
+
 	let debugEyeCanvas = document.createElement("canvas");
 	debugEyeCanvas.className = "tracky-mouse-debug-eye-canvas";
 	debugEyeCanvas.style.display = "none";
@@ -848,14 +854,20 @@ TrackyMouse._initInner = function (div, initOptions, reinit) {
 		ctx.resetTransform(); // in case there is an error, don't flip constantly back and forth due to mirroring
 		ctx.clearRect(0, 0, canvas.width, canvas.height); // in case there's no footage
 		ctx.save();
-		ctx.drawImage(cameraVideo, 0, 0, canvas.width, canvas.height);
+		if (scalingCanvas.width !== canvas.width || scalingCanvas.height !== canvas.height) {
+			scalingCanvas.width = canvas.width;
+			scalingCanvas.height = canvas.height;
+		}
+		scalingCtx.drawImage(cameraVideo, 0, 0, canvas.width, canvas.height);
+		ctx.drawImage(scalingCanvas, 0, 0);
 		const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
 		currentCameraImageData = imageData;
 
 		if (s.mirror) {
 			ctx.translate(canvas.width, 0);
 			ctx.scale(-1, 1);
-			ctx.drawImage(cameraVideo, 0, 0, canvas.width, canvas.height);
+			// Reuse the scaled frame rather than scaling the video a second time.
+			ctx.drawImage(canvas, 0, 0);
 		}
 
 		const timestamp = performance.now();
