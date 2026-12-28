@@ -765,6 +765,11 @@ const createWindow = () => {
 
 	ipcMain.on('setOptions', (_event, newOptions) => {
 		deserializeSettings(newOptions);
+		if (activeSettings.headTrackingMovementOutputMode === 'disabled') {
+			clearTimeout(regainControlTimeout);
+			regainControlTimeout = null;
+			updateDwellClickingAndHUD();
+		}
 		saveSettings();
 	});
 
