@@ -47,6 +47,7 @@
   "desktop.menu.importError": "Nu s‑a putut importa setările.",
   "desktop.menu.importReadError": "Nu s‑a putut citi fișierul selectat.",
   "desktop.menu.importSettings": "Importă setări",
+  "desktop.menu.patreon": "Susțineți pe Patreon",
   "desktop.menu.speech": "Vorbire",
   "desktop.menu.toggleDevtools": "Comută instrumentele pentru dezvoltatori",
   "desktop.menu.toggleScreenOverlayDevtools": "Comută instrumentele pentru dezvoltatori (suprapunere ecran)",

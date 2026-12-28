@@ -47,6 +47,7 @@
   "desktop.menu.importError": "Failed to import settings.",
   "desktop.menu.importReadError": "Failed to read selected file.",
   "desktop.menu.importSettings": "Import Settings",
+  "desktop.menu.patreon": "Support on Patreon",
   "desktop.menu.speech": "Speech",
   "desktop.menu.toggleDevtools": "Toggle Developer Tools",
   "desktop.menu.toggleScreenOverlayDevtools": "Toggle Developer Tools (Screen Overlay)",

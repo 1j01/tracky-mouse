@@ -47,6 +47,7 @@
   "desktop.menu.importError": "सेटिंग्स इम्पोर्ट करने में विफल।",
   "desktop.menu.importReadError": "चयनित फ़ाइल पढ़ने में विफल।",
   "desktop.menu.importSettings": "सेटिंग्स इम्पोर्ट करें",
+  "desktop.menu.patreon": "Patreon पर समर्थन करें",
   "desktop.menu.speech": "स्पीच",
   "desktop.menu.toggleDevtools": "डेवलपर टूल्स टॉगल करें",
   "desktop.menu.toggleScreenOverlayDevtools": "डेवलपर टूल्स टॉगल करें (स्क्रीन ओवरले)",

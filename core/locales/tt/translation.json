@@ -47,6 +47,7 @@
   "desktop.menu.importError": "Көйләүләрне кертеп булмады.",
   "desktop.menu.importReadError": "Сайланган файлны укып булмады.",
   "desktop.menu.importSettings": "Көйләүләрне импортлау",
+  "desktop.menu.patreon": "Patreonда булышу",
   "desktop.menu.speech": "Сөйләм",
   "desktop.menu.toggleDevtools": "Эшләнмәче коралларын күчереп кую",
   "desktop.menu.toggleScreenOverlayDevtools": "Эшләнмәче коралларын күчереп кую (экран өсләмәсе)",

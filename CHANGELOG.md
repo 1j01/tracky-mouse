@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Added **Cursor Movement > Output mode** setting, which allows disabling mouse movement, in order to use facial gestures together with a physical mouse or touchpad.
   - In the future this may be extended to add a mode where Tracky Mouse acts as a virtual gamepad. There is a proof of concept on the branch [`ai/gamepad-emulation-1`](https://github.com/1j01/tracky-mouse/tree/ai/gamepad-emulation-1) but the code is not high quality enough to be merged.
+- Added Patreon support links to the desktop app's Help menu and the website navigation.
 
 ### Changed
 

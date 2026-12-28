@@ -47,6 +47,7 @@
   "desktop.menu.importError": "Nije uspelo uvoz podešavanja.",
   "desktop.menu.importReadError": "Nije uspelo čitanje izabranog fajla.",
   "desktop.menu.importSettings": "Uvoz podešavanja",
+  "desktop.menu.patreon": "Подржите на Patreon-у",
   "desktop.menu.speech": "Govor",
   "desktop.menu.toggleDevtools": "Uključi/isključi razvojne alate",
   "desktop.menu.toggleScreenOverlayDevtools": "Uključi/isključi razvojne alate (prekrivka ekrana)",

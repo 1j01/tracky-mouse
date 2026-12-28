@@ -47,6 +47,7 @@
   "desktop.menu.importError": "Неуспешен импорт на настройките.",
   "desktop.menu.importReadError": "Неуспешно четене на избрания файл.",
   "desktop.menu.importSettings": "Импорт на настройки",
+  "desktop.menu.patreon": "Подкрепете ни в Patreon",
   "desktop.menu.speech": "Глас",
   "desktop.menu.toggleDevtools": "Превключи инструментите за разработчици",
   "desktop.menu.toggleScreenOverlayDevtools": "Превключи инструментите за разработчици (екранно покритие)",

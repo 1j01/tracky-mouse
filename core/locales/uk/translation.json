@@ -47,6 +47,7 @@
   "desktop.menu.importError": "Не вдалося імпортувати налаштування.",
   "desktop.menu.importReadError": "Не вдалося прочитати вибраний файл.",
   "desktop.menu.importSettings": "Імпорт налаштувань",
+  "desktop.menu.patreon": "Підтримати на Patreon",
   "desktop.menu.speech": "Мовлення",
   "desktop.menu.toggleDevtools": "Перемкнути засоби розробника",
   "desktop.menu.toggleScreenOverlayDevtools": "Перемкнути засоби розробника (екранна накладка)",

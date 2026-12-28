@@ -47,6 +47,7 @@
   "desktop.menu.importError": "Importeren van instellingen is mislukt.",
   "desktop.menu.importReadError": "Geselecteerde bestand kon niet worden gelezen.",
   "desktop.menu.importSettings": "Instellingen importeren",
+  "desktop.menu.patreon": "Steun op Patreon",
   "desktop.menu.speech": "Spraak",
   "desktop.menu.toggleDevtools": "Ontwikkelhulpmiddelen schakelen",
   "desktop.menu.toggleScreenOverlayDevtools": "Ontwikkelhulpmiddelen schakelen (schermoverlay)",

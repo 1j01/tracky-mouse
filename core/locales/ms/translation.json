@@ -47,6 +47,7 @@
   "desktop.menu.importError": "Gagal mengimport tetapan.",
   "desktop.menu.importReadError": "Gagal membaca fail yang dipilih.",
   "desktop.menu.importSettings": "Import Tetapan",
+  "desktop.menu.patreon": "Sokong di Patreon",
   "desktop.menu.speech": "Ucapan",
   "desktop.menu.toggleDevtools": "Togol Alat Pembangun",
   "desktop.menu.toggleScreenOverlayDevtools": "Togol Alat Pembangun (Lapisan Skrin)",

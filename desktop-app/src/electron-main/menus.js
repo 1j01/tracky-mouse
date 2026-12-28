@@ -326,6 +326,13 @@ function createMenu() {
 						await shell.openExternal('https://github.com/1j01/tracky-mouse');
 					},
 				},
+				{
+					label: t("desktop.menu.patreon", { defaultValue: 'Support on Patreon' }),
+					click: async () => {
+						const { shell } = require('electron');
+						await shell.openExternal('https://www.patreon.com/iodhner');
+					},
+				},
 				...(isMac
 					? [] : [
 						aboutItem,

@@ -47,6 +47,7 @@
   "desktop.menu.importError": "فشل في استيراد الإعدادات.",
   "desktop.menu.importReadError": "فشل في قراءة الملف المختار.",
   "desktop.menu.importSettings": "استيراد الإعدادات",
+  "desktop.menu.patreon": "ادعمنا على Patreon",
   "desktop.menu.speech": "الصوت/الكلام",
   "desktop.menu.toggleDevtools": "تشغيل/إيقاف أدوات المطوّرين",
   "desktop.menu.toggleScreenOverlayDevtools": "تشغيل/إيقاف أدوات المطوّرين (طبقة الشاشة)",

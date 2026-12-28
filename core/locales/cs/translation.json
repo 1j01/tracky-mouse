@@ -47,6 +47,7 @@
   "desktop.menu.importError": "Nepodařilo se importovat nastavení.",
   "desktop.menu.importReadError": "Nepodařilo se přečíst vybraný soubor.",
   "desktop.menu.importSettings": "Import nastavení",
+  "desktop.menu.patreon": "Podpořit na Patreon",
   "desktop.menu.speech": "Řeč",
   "desktop.menu.toggleDevtools": "Přepnout vývojářské nástroje",
   "desktop.menu.toggleScreenOverlayDevtools": "Přepnout vývojářské nástroje (překryv obrazovky)",

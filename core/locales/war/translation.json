@@ -47,6 +47,7 @@
   "desktop.menu.importError": "Napakyas an pag-import han mga setting.",
   "desktop.menu.importReadError": "Napakyas pagbasa han pinili nga file.",
   "desktop.menu.importSettings": "Import hin mga Setting",
+  "desktop.menu.patreon": "Suporta ha Patreon",
   "desktop.menu.speech": "Pinulongan nga tingog",
   "desktop.menu.toggleDevtools": "Ipakita/Itago an Developer Tools",
   "desktop.menu.toggleScreenOverlayDevtools": "Ipakita/Itago an Developer Tools (Screen Overlay)",

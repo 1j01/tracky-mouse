@@ -47,6 +47,7 @@
   "desktop.menu.importError": "匯入設定失敗。",
   "desktop.menu.importReadError": "無法讀取選取的檔案。",
   "desktop.menu.importSettings": "匯入設定",
+  "desktop.menu.patreon": "在 Patreon 上支持",
   "desktop.menu.speech": "語音",
   "desktop.menu.toggleDevtools": "切換開發人員工具",
   "desktop.menu.toggleScreenOverlayDevtools": "切換開發人員工具（螢幕覆蓋層）",

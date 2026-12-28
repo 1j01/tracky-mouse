@@ -47,6 +47,7 @@
   "desktop.menu.importError": "Nije uspio uvoz postavki.",
   "desktop.menu.importReadError": "Nije uspjelo pročitati odabranu datoteku.",
   "desktop.menu.importSettings": "Uvezi postavke",
+  "desktop.menu.patreon": "Podržite nas na Patreonu",
   "desktop.menu.speech": "Govor",
   "desktop.menu.toggleDevtools": "Uključi/isključi alate za razvojne programere",
   "desktop.menu.toggleScreenOverlayDevtools": "Uključi/isključi alate za razvojne programere (prekrivanje zaslona)",

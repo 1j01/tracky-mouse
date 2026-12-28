@@ -47,6 +47,7 @@
   "desktop.menu.importError": "Sozlamalarni import qilish muvaffaqiyatsiz tugadi.",
   "desktop.menu.importReadError": "Tanlangan faylni o‘qib bo‘lmadi.",
   "desktop.menu.importSettings": "Sozlamalarni import qilish",
+  "desktop.menu.patreon": "Patreonda qo'llab-quvvatlash",
   "desktop.menu.speech": "Nutq",
   "desktop.menu.toggleDevtools": "Ishlab chiquvchi vositalarini yoqish/o‘chirish",
   "desktop.menu.toggleScreenOverlayDevtools": "Ishlab chiquvchi vositalarini yoqish/o‘chirish (ekran qoplami)",

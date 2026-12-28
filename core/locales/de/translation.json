@@ -47,6 +47,7 @@
   "desktop.menu.importError": "Import der Einstellungen fehlgeschlagen.",
   "desktop.menu.importReadError": "Ausgewählte Datei konnte nicht gelesen werden.",
   "desktop.menu.importSettings": "Einstellungen importieren",
+  "desktop.menu.patreon": "Auf Patreon unterstützen",
   "desktop.menu.speech": "Sprachausgabe",
   "desktop.menu.toggleDevtools": "Entwicklertools umschalten",
   "desktop.menu.toggleScreenOverlayDevtools": "Entwicklertools umschalten (Bildschirm-Overlay)",

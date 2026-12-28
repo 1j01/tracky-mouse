@@ -47,6 +47,7 @@
   "desktop.menu.importError": "Не удалось импортировать настройки.",
   "desktop.menu.importReadError": "Не удалось прочитать выбранный файл.",
   "desktop.menu.importSettings": "Импорт настроек",
+  "desktop.menu.patreon": "Поддержать на Patreon",
   "desktop.menu.speech": "Речь",
   "desktop.menu.toggleDevtools": "Переключить инструменты разработчика",
   "desktop.menu.toggleScreenOverlayDevtools": "Переключить инструменты разработчика (оверлей экрана)",

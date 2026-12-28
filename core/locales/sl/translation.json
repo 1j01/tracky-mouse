@@ -47,6 +47,7 @@
   "desktop.menu.importError": "Nastavitev ni bilo mogoče uvoziti.",
   "desktop.menu.importReadError": "Izbrane datoteke ni bilo mogoče prebrati.",
   "desktop.menu.importSettings": "Uvozi nastavitve",
+  "desktop.menu.patreon": "Podprite na Patreonu",
   "desktop.menu.speech": "Govor",
   "desktop.menu.toggleDevtools": "Preklopi razvijalska orodja",
   "desktop.menu.toggleScreenOverlayDevtools": "Preklopi razvijalska orodja (zaslonski prekrivni sloj)",

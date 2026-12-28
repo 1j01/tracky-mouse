@@ -47,6 +47,7 @@
   "desktop.menu.importError": "Nie udało się zaimportować ustawień.",
   "desktop.menu.importReadError": "Nie udało się odczytać wybranego pliku.",
   "desktop.menu.importSettings": "Importuj ustawienia",
+  "desktop.menu.patreon": "Wspieraj na Patreon",
   "desktop.menu.speech": "Mowa",
   "desktop.menu.toggleDevtools": "Przełącz narzędzia deweloperskie",
   "desktop.menu.toggleScreenOverlayDevtools": "Przełącz narzędzia deweloperskie (nakładka ekranu)",

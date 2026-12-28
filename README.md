@@ -106,6 +106,10 @@ npm install tracky-mouse
 
 Read the [API documentation](./core/README.md) for more information.
 
+## Support
+
+Support Tracky Mouse development on [Patreon](https://www.patreon.com/iodhner).
+
 ## License
 
 MIT-licensed, see [LICENSE.txt](./LICENSE.txt)

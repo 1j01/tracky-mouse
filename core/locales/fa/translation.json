@@ -47,6 +47,7 @@
   "desktop.menu.importError": "درون‌ریزی تنظیمات ناموفق بود.",
   "desktop.menu.importReadError": "خواندن پرونده‌ی انتخاب‌شده ناموفق بود.",
   "desktop.menu.importSettings": "درون‌ریزی تنظیمات",
+  "desktop.menu.patreon": "حمایت در Patreon",
   "desktop.menu.speech": "گفتار",
   "desktop.menu.toggleDevtools": "تغییر وضعیت ابزارهای توسعه‌دهنده",
   "desktop.menu.toggleScreenOverlayDevtools": "تغییر وضعیت ابزارهای توسعه‌دهنده (پوشش صفحه)",

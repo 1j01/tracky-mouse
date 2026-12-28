@@ -47,6 +47,7 @@
   "desktop.menu.importError": "ไม่สามารถนำเข้าการตั้งค่าได้",
   "desktop.menu.importReadError": "ไม่สามารถอ่านไฟล์ที่เลือกได้",
   "desktop.menu.importSettings": "นำเข้าการตั้งค่า",
+  "desktop.menu.patreon": "สนับสนุนบน Patreon",
   "desktop.menu.speech": "การพูด",
   "desktop.menu.toggleDevtools": "สลับ Developer Tools",
   "desktop.menu.toggleScreenOverlayDevtools": "สลับ Developer Tools (หน้าต่างซ้อนทับ)",
