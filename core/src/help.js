@@ -62,11 +62,12 @@ If the camera is below, leaning forward generally moves the pointer up
 	However, with the joystick and D-pad style movement modes, you may want less acceleration, since in that case it doesn't steady the mouse, but rather the virtual joystick position.
 	And a steady joystick position may mean the mouse keeps moving.
 </p>
-<p>
+<!-- "Motion threshold" is now an advanced setting, so shouldn't need specific warning against its usage here -->
+<!-- <p>
 	The "Motion threshold" setting is not recommended unless you <em>really</em> need to keep the mouse steady.
 	Usually high "Acceleration" can steady the mouse enough.
 	It's especially not recommended in the joystick and D-pad style movement modes.
-</p>
+</p> -->
 <h2>Troubleshooting camera access</h2>
 <p>
 	If there's a problem accessing the camera, try the following:

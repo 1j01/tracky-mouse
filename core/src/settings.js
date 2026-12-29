@@ -6,6 +6,7 @@ import { TrackyMouse } from "./tracky-mouse.js";
 export function getSettingsCategories({
 	t,
 	defaultLocale,
+	showAdvancedSettings,
 	serializeSettings,
 	reinit,
 	s,
@@ -107,6 +108,7 @@ export function getSettingsCategories({
 					description: t("settings.motionThreshold.description", { defaultValue: "Minimum distance to move the cursor in one frame, in pixels. Helps to fully stop the cursor." }),
 					// description: t("settings.motionThreshold.description.alt1", { defaultValue: "Movement less than this distance in pixels will be ignored." }),
 					// description: t("settings.motionThreshold.description.alt2", { defaultValue: "Speed in pixels/frame required to move the cursor." }),
+					visible: () => showAdvancedSettings,
 				},
 				{
 					type: "group",
@@ -528,6 +530,26 @@ You may want to turn this off if you're drawing on a canvas, or increase it if y
 					},
 					description: t("settings.language.description", { defaultValue: "Select the language for the Tracky Mouse interface." }),
 					// description: t("settings.language.description.alt1", { defaultValue: "Changes the language Tracky Mouse is displayed in." }),
+				},
+				{
+					label: t("settings.advancedSettings.label", { defaultValue: "Show advanced settings" }),
+					className: "tracky-mouse-advanced-settings",
+					key: "showAdvancedSettings",
+					type: "checkbox",
+					default: false,
+					description: t("settings.advancedSettings.description", { defaultValue: "" }),
+					handleSettingChange: () => {
+						// console.trace("handleSettingChange for showAdvancedSettings setting");
+						// HACK: update localStorage because it's what's used to determine the advanced settings visibility
+						// This is needed for the desktop app which otherwise saves to a file not localStorage
+						try {
+							localStorage.setItem("tracky-mouse-settings", JSON.stringify(serializeSettings()));
+						} catch (error) {
+							console.error("Error saving options to localStorage:", error);
+							return;
+						}
+						reinit();
+					},
 				},
 			],
 		},

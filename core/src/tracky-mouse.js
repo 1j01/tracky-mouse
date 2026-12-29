@@ -119,6 +119,7 @@ TrackyMouse._initInner = function (div, initOptions, reinit) {
 		locale = "en";
 	}
 	const defaultLocaleForReset = locale;
+	let showAdvancedSettings = false;
 	try {
 		// Load settings early so that they can be used to define settings (among other things)
 		// It's a bit hacky to load them twice but yeah
@@ -127,7 +128,9 @@ TrackyMouse._initInner = function (div, initOptions, reinit) {
 		// and populate localStorage so that this code will work)
 		const settingsJSON = localStorage.getItem("tracky-mouse-settings");
 		if (settingsJSON) {
-			locale = JSON.parse(settingsJSON)?.globalSettings?.language || locale;
+			const parsedSettings = JSON.parse(settingsJSON);
+			locale = parsedSettings?.globalSettings?.language || locale;
+			showAdvancedSettings = parsedSettings?.globalSettings?.showAdvancedSettings || false;
 		}
 		if (locale !== "en") {
 			// synchronous XHR baby!
@@ -241,6 +244,7 @@ TrackyMouse._initInner = function (div, initOptions, reinit) {
 	const settingsCategories = getSettingsCategories({
 		t,
 		defaultLocale: defaultLocaleForReset,
+		showAdvancedSettings,
 		serializeSettings,
 		reinit,
 		s,
