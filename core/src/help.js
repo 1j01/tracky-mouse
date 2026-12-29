@@ -102,6 +102,7 @@ If the camera is below, leaning forward generally moves the pointer up
 <li>Select your camera.</li>
 <li>Click <b>Edit</b> next to <b>Advanced camera options</b>.</li>
 <li>Turn on <b>Allow multiple apps to use the camera at the same time</b>.</li>
+<li>Recommended: choose a lower camera resolution from the <b>Media type</b> dropdown, if performance becomes an issue. Note that this will affect the quality for other uses of the camera as well, such as video calling.</li>
 <li>Hit <b>Apply</b>.</li>
 </ul>
 `;
