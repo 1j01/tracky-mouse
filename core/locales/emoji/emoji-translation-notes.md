@@ -80,7 +80,10 @@ TODO: copy from brainstorming section and remove unused options
 ### Settings
 
 - setting: ⚙️, 🎚️
-- modify a setting: ⚙️🔧, 🫳⚙️, 🎚️↕️, 🎚️🤏
+- adjust/tweak/change/modify a setting: ⚙️🔧, 🫳⚙️, 🎚️↕️, 🎚️🤏
+  - increase a setting: 🎚️⬆️
+  - decrease a setting: 🎚️⬇️
+    - to the minimum/zero: 🎚️⬇️0️⃣ (might also be read as "below zero"...)
 - default: 🏁, 🤷
 - new setting value: 🆕⚙️🔢
 - old setting value: ⚙️🔢
