@@ -1603,7 +1603,9 @@ TrackyMouse._initInner = function (div, initOptions, reinit) {
 					pointerEl.style.display = "none";
 				} else {
 					if (window.electronAPI) {
-						window.electronAPI.moveMouse(~~mouseX, ~~mouseY);
+						const scaledMouseX = mouseX * (isFinite(s.dpiFix) ? s.dpiFix : 1);
+						const scaledMouseY = mouseY * (isFinite(s.dpiFix) ? s.dpiFix : 1);
+						window.electronAPI.moveMouse(~~scaledMouseX, ~~scaledMouseY);
 						pointerEl.style.display = "none";
 					} else {
 						pointerEl.style.display = "";

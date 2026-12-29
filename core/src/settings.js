@@ -111,6 +111,21 @@ export function getSettingsCategories({
 					visible: () => showAdvancedSettings,
 				},
 				{
+					// Workaround for https://github.com/1j01/tracky-mouse/issues/136
+					// TODO: clarify that it's not a percent, or, easier, make it percent and show that it's a percent
+					// (percent has a symbol, unitless factors do not, so percents are easier to convey)
+					label: t("settings.dpiFix.label", { defaultValue: "Display scaling factor" }),
+					className: "tracky-mouse-dpi-fix",
+					key: "dpiFix",
+					type: "number",
+					min: 0,
+					max: 100,
+					step: 0.05,
+					default: 1,
+					description: t("settings.dpiFix.description", { defaultValue: "Set this to match your system's display scaling if the cursor can't reach the bottom and right edges of the screen." }),
+					visible: () => showAdvancedSettings && isDesktopApp,
+				},
+				{
 					type: "group",
 					label: t("settings.sections.pointTracking.label", { defaultValue: "Point tracking" }),
 					disabled: () => s.headTrackingTiltInfluence === 1,

@@ -105,4 +105,16 @@ If the camera is below, leaning forward generally moves the pointer up
 <li>Recommended: choose a lower camera resolution from the <b>Media type</b> dropdown, if performance becomes an issue. Note that this will affect the quality for other uses of the camera as well, such as video calling.</li>
 <li>Hit <b>Apply</b>.</li>
 </ul>
+<h2>Troubleshooting limited cursor range</h2>
+<p>
+	If the cursor isn't able to reach the bottom and right edges of the screen,
+	it may be a display scaling issue.
+</p>
+<p>
+	In most cases, display scaling should be detected automatically. If it's not, try the following:
+</p>
+<ul>
+<li>Enable <b>General > Show advanced settings</b>.</li>
+<li>Set the **Cursor Movement > Display scaling factor** to match your system's display scaling. Note that this is not a percentage; 125% should be entered as "1.25", for example.</li>
+</ul>
 `;

@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added **Cursor Movement > Output mode** setting, which allows disabling mouse movement, in order to use facial gestures together with a physical mouse or touchpad.
   - In the future this may be extended to add a mode where Tracky Mouse acts as a virtual gamepad. There is a proof of concept on the branch [`ai/gamepad-emulation-1`](https://github.com/1j01/tracky-mouse/tree/ai/gamepad-emulation-1) but the code is not high quality enough to be merged.
 - Added **General > Show advanced settings** setting.
+- Added **Cursor movement > Display scaling factor** setting to work around an issue where the display scale may not be detected correctly. This is only shown when advanced settings are enabled. The help window now includes a section on troubleshooting limited cursor range. (issue [#136](https://github.com/1j01/tracky-mouse/issues/136))
 - Added link to a [Patreon page](https://www.patreon.com/iodhner) where you can support the project, in the desktop app's Help menu
 - Added a note in the help window about choosing a lower resolution when enabling multi-app camera access on Windows (issue [#140](https://github.com/1j01/tracky-mouse/issues/140))
 
