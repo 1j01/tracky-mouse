@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+No changes here yet.
+
+## [3.2.0] - 2026-12-30
+
 ### Added
 
 - Added **Cursor Movement > Output mode** setting, which allows disabling mouse movement, in order to use facial gestures together with a physical mouse or touchpad.
@@ -434,7 +438,8 @@ It may be impossible to access these capabilities in an MSIX packaged app (as ne
 - [Electron](https://electronjs.org/) app for desktop (not yet packaged for distribution).
 
 
-[Unreleased]: https://github.com/1j01/tracky-mouse/compare/v3.1.0...HEAD
+[Unreleased]: https://github.com/1j01/tracky-mouse/compare/v3.2.0...HEAD
+[3.2.0]: https://github.com/1j01/tracky-mouse/compare/v3.1.0...v3.2.0
 [3.1.0]: https://github.com/1j01/tracky-mouse/compare/v3.0.0...v3.1.0
 [3.0.0]: https://github.com/1j01/tracky-mouse/compare/v2.9.0...v3.0.0
 [2.9.0]: https://github.com/1j01/tracky-mouse/compare/v2.8.0...v2.9.0
