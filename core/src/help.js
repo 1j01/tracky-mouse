@@ -115,6 +115,6 @@ If the camera is below, leaning forward generally moves the pointer up
 </p>
 <ul>
 <li>Enable <b>General > Show advanced settings</b>.</li>
-<li>Set the **Cursor Movement > Display scaling factor** to match your system's display scaling. Note that this is not a percentage; 125% should be entered as "1.25", for example.</li>
+<li>Set the <b>Cursor Movement > Display scaling factor</b> to match your system's display scaling. Note that this is not a percentage; 125% should be entered as "1.25", for example.</li>
 </ul>
 `;
