@@ -26,13 +26,16 @@ If the camera is below, leaning forward generally moves the pointer up
 	Make sure your face is well-lit and avoid strong backlighting.
 </p>
 <p>
-	<!--Even if the camera view appears bright enough, it may be due to low light compensation, which can be noisy and affect tracking accuracy.-->
-	Keep in mind that our eyes adjust to low light, and often, so do cameras.
-	However, when cameras compensate for low light, the <!--high frequency--> tiny image details needed for accurate tracking can be lost, even if the image appears bright enough.
+	When cameras compensate for low light, the tiny image details needed for accurate tracking can be lost, even if the image appears bright enough.
 </p>
 <p>
 	A lamp can go a long way!
 </p>
+<!-- <p>
+	Also, since our eyes also compensate for low light, it can be hard to notice the difference between full daylight and indoor lighting, but typically there's an order of magnitude difference.
+</p> -->
+<!-- (not sure how to concisely say how eyes adjusting can make it hard to notice low light conditions, but a diagram of light intensities could help) -->
+<!-- (illustrations of backlighting vs front lighting would also be nice) -->
 <h2>Calibration</h2>
 <p>
 	Tracky Mouse uses a combination of Point Tracking (2D) and Head Tilt (3D).
@@ -59,11 +62,12 @@ If the camera is below, leaning forward generally moves the pointer up
 	However, with the joystick and D-pad style movement modes, you may want less acceleration, since in that case it doesn't steady the mouse, but rather the virtual joystick position.
 	And a steady joystick position may mean the mouse keeps moving.
 </p>
-<p>
+<!-- "Motion threshold" is now an advanced setting, so shouldn't need specific warning against its usage here -->
+<!-- <p>
 	The "Motion threshold" setting is not recommended unless you <em>really</em> need to keep the mouse steady.
 	Usually high "Acceleration" can steady the mouse enough.
 	It's especially not recommended in the joystick and D-pad style movement modes.
-</p>
+</p> -->
 <h2>Troubleshooting camera access</h2>
 <p>
 	If there's a problem accessing the camera, try the following:
@@ -98,6 +102,19 @@ If the camera is below, leaning forward generally moves the pointer up
 <li>Select your camera.</li>
 <li>Click <b>Edit</b> next to <b>Advanced camera options</b>.</li>
 <li>Turn on <b>Allow multiple apps to use the camera at the same time</b>.</li>
+<li>Recommended: choose a lower camera resolution from the <b>Media type</b> dropdown, if performance becomes an issue. Note that this will affect the quality for other uses of the camera as well, such as video calling.</li>
 <li>Hit <b>Apply</b>.</li>
+</ul>
+<h2>Troubleshooting limited cursor range</h2>
+<p>
+	If the cursor isn't able to reach the bottom and right edges of the screen,
+	it may be a display scaling issue.
+</p>
+<p>
+	In most cases, display scaling should be detected automatically. If it's not, try the following:
+</p>
+<ul>
+<li>Enable <b>General > Show advanced settings</b>.</li>
+<li>Set the <b>Cursor Movement > Display scaling factor</b> to match your system's display scaling. Note that this is not a percentage; 125% should be entered as "1.25", for example.</li>
 </ul>
 `;

@@ -105,6 +105,11 @@ export function initSettingsUI({
 					</span>
 				</span>
 			`;
+		} else if (setting.type === "number") {
+			rowEl.innerHTML = `
+				<label for="${setting.className}"><span class="tracky-mouse-label-text">${setting.label}</span></label>
+				<input type="number" id="${setting.className}" min="${setting.min}" max="${setting.max}" step="${setting.step}" class="${setting.className}">
+			`;
 		} else if (setting.type === "checkbox") {
 			// special interest: jspaint wants label not to use parent-child relationship so that os-gui's 98.css checkbox styles can work
 			rowEl.innerHTML = `
@@ -232,7 +237,7 @@ export function initSettingsUI({
 
 		const control = rowEl.querySelector(`.${setting.className}`);
 		const getControlValue = () => {
-			if (setting.type === "slider") {
+			if (setting.type === "slider" || setting.type === "number") {
 				return Number(control.value);
 			} else if (setting.type === "checkbox") {
 				return control.checked;
@@ -241,7 +246,7 @@ export function initSettingsUI({
 			}
 		};
 		const setControlValue = (value) => {
-			if (setting.type === "slider") {
+			if (setting.type === "slider" || setting.type === "number") {
 				control.value = value;
 			} else if (setting.type === "checkbox") {
 				control.checked = value;

@@ -6,6 +6,7 @@ import { TrackyMouse } from "./tracky-mouse.js";
 export function getSettingsCategories({
 	t,
 	defaultLocale,
+	showAdvancedSettings,
 	serializeSettings,
 	reinit,
 	s,
@@ -33,7 +34,7 @@ export function getSettingsCategories({
 			label: t("settings.sections.cursorMovement.label", { defaultValue: "Cursor Movement" }),
 			settings: [
 				{
-					label: t("settings.movementMode.label", { defaultValue: "Movement mode" }),
+					label: t("settings.movementMode.label", { defaultValue: "Input mode" }),
 					className: "tracky-mouse-movement-mode",
 					key: "headTrackingMovementMode",
 					type: "dropdown",
@@ -46,6 +47,27 @@ export function getSettingsCategories({
 						{ value: "joystick-8dir", label: t("settings.movementMode.joystick8dir.label", { defaultValue: "✷ D-pad style (8 directions)" }), description: t("settings.movementMode.joystick8dir.description", { defaultValue: "Moves the cursor continuously in the direction of your head, limited to eight directions (up, down, left, right, or diagonal)." }) },
 					],
 					description: t("settings.movementMode.description", { defaultValue: "Choose how head movement is translated into cursor movement." }),
+				},
+				{
+					label: t("settings.movementOutputMode.label", { defaultValue: "Output mode" }),
+					className: "tracky-mouse-movement-output-mode",
+					key: "headTrackingMovementOutputMode",
+					type: "dropdown",
+					default: "mouseAbsolute",
+					options: [
+						{ value: "mouseAbsolute", label: t("settings.movementOutputMode.mouseAbsolute.label", { defaultValue: "Mouse (absolute)" }), description: t("settings.movementOutputMode.mouseAbsolute.description", { defaultValue: "Moves the mouse cursor using absolute positioning." }) },
+						// { value: "mouseRelative", label: t("settings.movementOutputMode.mouseRelative.label", { defaultValue: "Mouse (relative)" }), description: t("settings.movementOutputMode.mouseRelative.description", { defaultValue: "Moves the mouse cursor using relative positioning." }) },
+						// (See branch `ai/gamepad-emulation-1` for a proof of concept of gamepad emulation.)
+						// ...(window.electronAPI?.getPlatform() === "win32" || window.electronAPI?.getPlatform() === "linux"
+						// 	? [{ value: "gamepad", label: t("settings.movementOutputMode.gamepad.label", { defaultValue: "Gamepad" }), description: t("settings.movementOutputMode.gamepad.description", { defaultValue: "Emulates a gamepad. Head movement controls the joystick." }) }]
+						// 	: []),
+						// "None" vs "Disabled" vs "No movement"
+						// "Disabled: Disables..." reads poorly, just stylistically, in the generated description (which could be rewritten to avoid it)
+						// "None" is probably easier to translate than "No movement"
+						// "No movement" is probably the clearest to understand when looking at just the dropdown
+						{ value: "disabled", label: t("settings.movementOutputMode.disabled.label", { defaultValue: "No movement" }), description: t("settings.movementOutputMode.disabled.description", { defaultValue: "Disables cursor movement. This lets you use facial gestures together with a physical mouse or touchpad." }) },
+					],
+					description: t("settings.movementOutputMode.description", { defaultValue: "Choose what head movement controls." }),
 				},
 				{
 					label: t("settings.tiltInfluence.label", { defaultValue: "Tilt influence" }),
@@ -86,6 +108,22 @@ export function getSettingsCategories({
 					description: t("settings.motionThreshold.description", { defaultValue: "Minimum distance to move the cursor in one frame, in pixels. Helps to fully stop the cursor." }),
 					// description: t("settings.motionThreshold.description.alt1", { defaultValue: "Movement less than this distance in pixels will be ignored." }),
 					// description: t("settings.motionThreshold.description.alt2", { defaultValue: "Speed in pixels/frame required to move the cursor." }),
+					visible: () => showAdvancedSettings,
+				},
+				{
+					// Workaround for https://github.com/1j01/tracky-mouse/issues/136
+					// TODO: clarify that it's not a percent, or, easier, make it percent and show that it's a percent
+					// (percent has a symbol, unitless factors do not, so percents are easier to convey)
+					label: t("settings.dpiFix.label", { defaultValue: "Display scaling factor" }),
+					className: "tracky-mouse-dpi-fix",
+					key: "dpiFix",
+					type: "number",
+					min: 0,
+					max: 100,
+					step: 0.05,
+					default: 1,
+					description: t("settings.dpiFix.description", { defaultValue: "Set this to match your system's display scaling if the cursor can't reach the bottom and right edges of the screen." }),
+					visible: () => showAdvancedSettings && isDesktopApp,
 				},
 				{
 					type: "group",
@@ -507,6 +545,26 @@ You may want to turn this off if you're drawing on a canvas, or increase it if y
 					},
 					description: t("settings.language.description", { defaultValue: "Select the language for the Tracky Mouse interface." }),
 					// description: t("settings.language.description.alt1", { defaultValue: "Changes the language Tracky Mouse is displayed in." }),
+				},
+				{
+					label: t("settings.advancedSettings.label", { defaultValue: "Show advanced settings" }),
+					className: "tracky-mouse-advanced-settings",
+					key: "showAdvancedSettings",
+					type: "checkbox",
+					default: false,
+					description: t("settings.advancedSettings.description", { defaultValue: "" }),
+					handleSettingChange: () => {
+						// console.trace("handleSettingChange for showAdvancedSettings setting");
+						// HACK: update localStorage because it's what's used to determine the advanced settings visibility
+						// This is needed for the desktop app which otherwise saves to a file not localStorage
+						try {
+							localStorage.setItem("tracky-mouse-settings", JSON.stringify(serializeSettings()));
+						} catch (error) {
+							console.error("Error saving options to localStorage:", error);
+							return;
+						}
+						reinit();
+					},
 				},
 			],
 		},
